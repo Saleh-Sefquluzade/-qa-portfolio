@@ -1,0 +1,11 @@
+summary-duzgun email ve sifre ile login
+description-istifadeci qeydiyyatdan kecib
+login sehifesini acib
+step
+1.mail xanasina duzgun mail qeyd edin
+expected result-melumat xanada eks edilir
+2.parol xanasina duzgun parol qeyd edin
+expected result-melumat xanada eks edilir
+***** seklinde
+3.daxil ol buttonuna klik edin
+saytin daxiline kecilir

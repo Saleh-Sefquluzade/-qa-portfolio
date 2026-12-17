@@ -1,0 +1,268 @@
+{
+  "info": {
+    "_postman_id": "00232a4f-8cab-45c0-95c8-06600c6555f2",
+    "name": "Practise Shop Copy",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "39545513"
+  },
+  "item": [
+    {
+      "name": "Mehsulu wishliste elave etmek",
+      "item": [
+        {
+          "name": "hesaba daxil olmaq",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let response = pm.response.json();",
+                  "",
+                  "pm.environment.set(\"token\", response.token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{mail}}\",\n  \"password\": \"{{sifre}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://desktop-99sc977.taile17cbf.ts.net:8443/api/auth/login",
+              "protocol": "https",
+              "host": [
+                "desktop-99sc977",
+                "taile17cbf",
+                "ts",
+                "net"
+              ],
+              "port": "8443",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "mehsullar listin cagirmaq",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let response = pm.response.json();",
+                  "",
+                  "// Məhsullar siyahısı",
+                  "let products = response.items;",
+                  "",
+                  "// Random məhsul seç",
+                  "let randomProduct = products[Math.floor(Math.random() * products.length)];",
+                  "",
+                  "// Məhsulun ID-sini götür",
+                  "let productId = randomProduct.id;",
+                  "",
+                  "// Collection-a yaz",
+                  "pm.collectionVariables.set(\"mehsulid\", productId);",
+                  "",
+                  "console.log(\"Seçilən məhsul:\", randomProduct.name);",
+                  "console.log(\"Məhsul ID:\", productId);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "https://desktop-99sc977.taile17cbf.ts.net:8443/api/products?page=1&pageSize=12&sort=newest",
+              "protocol": "https",
+              "host": [
+                "desktop-99sc977",
+                "taile17cbf",
+                "ts",
+                "net"
+              ],
+              "port": "8443",
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "12"
+                },
+                {
+                  "key": "sort",
+                  "value": "newest"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "mehsulu wishliste elave etmek",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_1als}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": {{mehsulid}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://desktop-99sc977.taile17cbf.ts.net:8443/api/wishlist",
+              "protocol": "https",
+              "host": [
+                "desktop-99sc977",
+                "taile17cbf",
+                "ts",
+                "net"
+              ],
+              "port": "8443",
+              "path": [
+                "api",
+                "wishlist"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_1als}}"
+              }
+            ],
+            "url": {
+              "raw": "https://desktop-99sc977.taile17cbf.ts.net:8443/api/wishlist",
+              "protocol": "https",
+              "host": [
+                "desktop-99sc977",
+                "taile17cbf",
+                "ts",
+                "net"
+              ],
+              "port": "8443",
+              "path": [
+                "api",
+                "wishlist"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "mehsulid",
+      "value": ""
+    },
+    {
+      "key": "bearer_token_1als",
+      "secret": true,
+      "source": {
+        "provider": "postman",
+        "postman": {
+          "type": "cloud",
+          "secretId": "61e065fa-1108-4ae6-a342-57398f816641",
+          "vaultId": "01a8ec7e-b525-4e8d-acf4-4023bff6bcf1"
+        }
+      }
+    }
+  ]
+}
